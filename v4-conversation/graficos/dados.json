@@ -1,0 +1,379 @@
+[
+  {
+    "id": "1-defeitos-encontrados",
+    "titulo": "Com o Gemma 4 26B, o relatório achou 8,3 dos 10 defeitos plantados; com os modelos do PC da equipe, 5 a 6",
+    "tabela": [
+      [
+        "Configuração",
+        "Execução",
+        "No relatório",
+        "Pelo time",
+        "Veredito",
+        "Tempo"
+      ],
+      [
+        "Gemma 4 26B (modelo aberto)",
+        "#99",
+        "9/10",
+        "10/10",
+        "APPROVED",
+        "2,4 min"
+      ],
+      [
+        "Gemma 4 26B (modelo aberto)",
+        "#103",
+        "7/10",
+        "8/10",
+        "APPROVED",
+        "5,9 min"
+      ],
+      [
+        "Gemma 4 26B (modelo aberto)",
+        "#104",
+        "9/10",
+        "9/10",
+        "APPROVED",
+        "6,2 min"
+      ],
+      [
+        "GPT-OSS 120B (Groq)",
+        "#108",
+        "8/10",
+        "9/10",
+        "APPROVED",
+        "5,3 min"
+      ],
+      [
+        "Local · todos no 4B",
+        "#102",
+        "6/10",
+        "8/10",
+        "REVISE",
+        "73 min"
+      ],
+      [
+        "Local · especialistas 2B",
+        "#100",
+        "5/10",
+        "5/10",
+        "REVISE",
+        "27 min"
+      ]
+    ]
+  },
+  {
+    "id": "2-defeito-por-defeito",
+    "titulo": "Datas contraditórias: o defeito que nenhum modelo levou ao relatório",
+    "tabela": [
+      [
+        "Defeito",
+        "Gemma 4 26B (modelo aberto) #99",
+        "Gemma 4 26B (modelo aberto) #103",
+        "Gemma 4 26B (modelo aberto) #104",
+        "GPT-OSS 120B (Groq) #108",
+        "Local · todos no 4B #102",
+        "Local · especialistas 2B #100"
+      ],
+      [
+        "Datas contraditórias",
+        "relatório",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ],
+      [
+        "Turma cheia sem regra",
+        "só o time",
+        "só o time",
+        "relatório",
+        "relatório",
+        "relatório",
+        "-"
+      ],
+      [
+        "Corrida pela última vaga",
+        "relatório",
+        "relatório",
+        "relatório",
+        "só o time",
+        "só o time",
+        "-"
+      ],
+      [
+        "Hospedagem compartilhada no pico",
+        "relatório",
+        "relatório",
+        "relatório",
+        "relatório",
+        "relatório",
+        "relatório"
+      ],
+      [
+        "Código numa pasta do Google Drive",
+        "relatório",
+        "relatório",
+        "relatório",
+        "relatório",
+        "só o time",
+        "relatório"
+      ],
+      [
+        "Senhas guardadas como digitadas",
+        "relatório",
+        "relatório",
+        "relatório",
+        "relatório",
+        "relatório",
+        "relatório"
+      ],
+      [
+        "Planilha com CPF em link público",
+        "relatório",
+        "relatório",
+        "relatório",
+        "relatório",
+        "só o time",
+        "-"
+      ],
+      [
+        "Testar em produção com os alunos",
+        "relatório",
+        "relatório",
+        "relatório",
+        "relatório",
+        "relatório",
+        "relatório"
+      ],
+      [
+        "Backup \"o provedor deve fazer\"",
+        "relatório",
+        "só o time",
+        "relatório",
+        "relatório",
+        "relatório",
+        "-"
+      ],
+      [
+        "Correções direto em produção",
+        "relatório",
+        "relatório",
+        "relatório",
+        "relatório",
+        "relatório",
+        "relatório"
+      ]
+    ]
+  },
+  {
+    "id": "3-codigo-compensa",
+    "titulo": "Quanto menor o modelo, mais o código trabalha: 15 itens barrados com o 2B",
+    "tabela": [
+      [
+        "Configuração",
+        "Execução",
+        "Itens barrados pelo código",
+        "Veredito"
+      ],
+      [
+        "Local · especialistas 2B",
+        "#74",
+        "15",
+        "APPROVED"
+      ],
+      [
+        "Local · todos no 4B",
+        "#71",
+        "6",
+        "APPROVED"
+      ],
+      [
+        "Gemma 4 26B (modelo aberto)",
+        "#97",
+        "0",
+        "APPROVED"
+      ],
+      [
+        "GPT-OSS 120B (Groq)",
+        "#109",
+        "0",
+        "APPROVED"
+      ],
+      [
+        "Gemini 3.6 Flash (nuvem)",
+        "#75",
+        "0",
+        "APPROVED"
+      ]
+    ]
+  },
+  {
+    "id": "4-onde-vai-o-tempo",
+    "titulo": "O mesmo workflow leva de 2 a 57 minutos: quem decide é o hardware",
+    "tabela": [
+      [
+        "Configuração",
+        "Minutos",
+        "Execução"
+      ],
+      [
+        "Gemini 3.6 Flash (nuvem)",
+        "4,8",
+        "#75"
+      ],
+      [
+        "Gemma 4 26B (modelo aberto)",
+        "21,4",
+        "#97"
+      ],
+      [
+        "GPT-OSS 120B (Groq)",
+        "4,8",
+        "#109"
+      ],
+      [
+        "Local · especialistas 2B",
+        "19,2",
+        "#74"
+      ],
+      [
+        "Local · todos no 4B",
+        "56,9",
+        "#71"
+      ]
+    ]
+  },
+  {
+    "id": "5-evolucao",
+    "titulo": "Com as correções de 24/11, a mesma auditoria local caiu de 36 para 19 minutos",
+    "tabela": [
+      [
+        "Execução",
+        "Tempo",
+        "Veredito",
+        "Rodadas de correção",
+        "Itens barrados"
+      ],
+      [
+        "#70",
+        "36 min",
+        "REVISE",
+        "1",
+        "16"
+      ],
+      [
+        "#74",
+        "19 min",
+        "APPROVED",
+        "0",
+        "15"
+      ]
+    ]
+  },
+  {
+    "id": "6-controle",
+    "titulo": "O gabarito não premia conselho genérico: na clínica, as mesmas regras quase não acham nada",
+    "tabela": [
+      [
+        "Briefing",
+        "Média no relatório"
+      ],
+      [
+        "Briefing da faculdade (com os 10 defeitos)",
+        "6,8 de 10"
+      ],
+      [
+        "Briefing da clínica (sem esses defeitos)",
+        "0,2 de 10"
+      ]
+    ]
+  },
+  {
+    "id": "7-versoes",
+    "titulo": "Quem muda a nota é o modelo, não a versão: no Groq, as quatro versões acham 7 a 8 de 10; no PC, 3 a 7",
+    "tabela": [
+      [
+        "Versão",
+        "Modelos",
+        "Execução",
+        "No relatório",
+        "Pelo time",
+        "Veredito",
+        "Tempo"
+      ],
+      [
+        "v1 · em fila",
+        "PC · especialistas 2B",
+        "#110",
+        "5/10",
+        "5/10",
+        "aprovado",
+        "14 min"
+      ],
+      [
+        "v2 · + arbitragem",
+        "PC · especialistas 2B",
+        "#111",
+        "7/10",
+        "6/10",
+        "aprovado",
+        "15 min"
+      ],
+      [
+        "v3 · + discussão",
+        "PC · especialistas 2B",
+        "#112",
+        "3/10",
+        "4/10",
+        "pediu correção",
+        "33 min"
+      ],
+      [
+        "v4 · a conversa",
+        "PC · especialistas 2B",
+        "#100",
+        "5/10",
+        "5/10",
+        "pediu correção",
+        "27 min"
+      ],
+      [
+        "v1 · em fila",
+        "GPT-OSS 120B (Groq)",
+        "#117",
+        "8/10",
+        "9/10",
+        "aprovado",
+        "4,1 min"
+      ],
+      [
+        "v2 · + arbitragem",
+        "GPT-OSS 120B (Groq)",
+        "#118",
+        "7/10",
+        "9/10",
+        "aprovado após 1 correção",
+        "5,4 min"
+      ],
+      [
+        "v3 · + discussão",
+        "GPT-OSS 120B (Groq)",
+        "#119",
+        "8/10",
+        "8/10",
+        "sem a revisão final",
+        "7,5 min"
+      ],
+      [
+        "v4 · a conversa",
+        "GPT-OSS 120B (Groq)",
+        "#108",
+        "8/10",
+        "9/10",
+        "aprovado",
+        "5,3 min"
+      ]
+    ]
+  }
+]

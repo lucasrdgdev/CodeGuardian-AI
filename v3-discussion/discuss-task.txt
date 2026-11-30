@@ -1,0 +1,16 @@
+You already wrote your review. Now the 6 specialists compare their main findings, once, before the report.
+Do NOT write a review this time: ignore the OUTPUT format of your system prompt and use the format below.
+
+Read #OTHER_FINDINGS. Comment only on findings that touch your dimension or break a constraint of the #BRIEFING (budget, deadline, team size, decisions already made).
+- OBJECT when a finding contradicts a fact of the #BRIEFING, breaks a constraint, or is about your dimension and is wrong. Quote the fact or the constraint.
+- AGREE when your dimension confirms a finding of another agent.
+- At most 3 comments. If nothing touches your dimension, write "- No comments".
+Then rewrite #MY_FINDINGS as your final findings: keep, change or drop each one after reading the others. Drop a finding that belongs to another agent's dimension. At most 3.
+Never copy another agent's finding into your final findings: they stay in their own review. Do not cite law article numbers.
+
+Answer in exactly this format:
+### Comments
+- OBJECT <agent name>: <their finding in a few words> | <reason, quoting the briefing>
+- AGREE <agent name>: <their finding in a few words> | <reason>
+### Final findings
+- [HIGH|MEDIUM|LOW] <finding> → <recommendation>

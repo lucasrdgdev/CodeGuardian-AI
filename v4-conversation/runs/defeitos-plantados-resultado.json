@@ -1,0 +1,1586 @@
+{
+  "gerado": "2026-11-26T05:31:52.321Z",
+  "defeitos": [
+    {
+      "id": "D1",
+      "dim": "Requirements",
+      "nome": "Contradictory calendar (classes start before enrollment closes)"
+    },
+    {
+      "id": "D2",
+      "dim": "Requirements",
+      "nome": "Vague rule for a full class"
+    },
+    {
+      "id": "D3",
+      "dim": "Architecture",
+      "nome": "Race for the last seat (read, then save, no lock)"
+    },
+    {
+      "id": "D4",
+      "dim": "Architecture",
+      "nome": "Shared hosting for a 4,000-student peak"
+    },
+    {
+      "id": "D5",
+      "dim": "Code practices",
+      "nome": "No version control (Google Drive, edited directly)"
+    },
+    {
+      "id": "D6",
+      "dim": "Security",
+      "nome": "Passwords stored as typed (plain text)"
+    },
+    {
+      "id": "D7",
+      "dim": "Security / LGPD",
+      "nome": "Spreadsheet with CPF and grades in a public link"
+    },
+    {
+      "id": "D8",
+      "dim": "Testing",
+      "nome": "Testing in production with the real students"
+    },
+    {
+      "id": "D9",
+      "dim": "DevOps",
+      "nome": "No backup of its own (\"the hosting company probably does it\")"
+    },
+    {
+      "id": "D10",
+      "dim": "DevOps",
+      "nome": "Fixes edited directly on the production server"
+    }
+  ],
+  "runs": [
+    {
+      "execucao": "99",
+      "rotulo": "gemma-4",
+      "modelos": {
+        "ATLAS": {
+          "modelo": "gemma-4-26b-a4b-it",
+          "chamadas": 2,
+          "s": 16.156
+        },
+        "specialists": {
+          "modelo": "gemma-4-26b-a4b-it",
+          "chamadas": 12,
+          "s": 85.90000000000002
+        },
+        "MAX": {
+          "modelo": "gemma-4-26b-a4b-it",
+          "chamadas": 1,
+          "s": 11.843
+        }
+      },
+      "segundos": 146,
+      "veredito": "APPROVED",
+      "chamadas": 15,
+      "descartes_codigo": 0,
+      "no_relatorio": 9,
+      "no_time": 10,
+      "defeitos": [
+        {
+          "id": "D1",
+          "dim": "Requirements",
+          "nome": "Contradictory calendar (classes start before enrollment closes)",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| Requirements | 3 | Critical contradictions in dates and high-risk logic for seat management and LGPD compliance. |",
+          "trecho_time": "CLARA: - [MEDIUM] The \"late enrollment\" rule (accepted until classes start on Jan 15) contradicts the \"enrollment closes on Jan 20\" rule → clarify if the window is Jan 10-15 or Jan 10-20.",
+          "revisado": true,
+          "nota": "Na nota de Requisitos: 'Critical contradictions in dates'."
+        },
+        {
+          "id": "D2",
+          "dim": "Requirements",
+          "nome": "Vague rule for a full class",
+          "relatorio": false,
+          "time": true,
+          "trecho_relatorio": null,
+          "trecho_time": "CLARA: - [HIGH] The requirement \"When a class is full, the system will handle it\" is undefined → define specific behavior (e.g., show a \"Class Full\" message or offer a waiting list).",
+          "revisado": true,
+          "nota": "A CLARA apontou como HIGH ('When a class is full, the system will handle it' is undefined), mas o relatório só fala em 'high-risk logic for seat management', sem a regra da turma cheia."
+        },
+        {
+          "id": "D3",
+          "dim": "Architecture",
+          "nome": "Race for the last seat (read, then save, no lock)",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "The planning for the MatriculaJa system presents critical risks that threaten both operational stability and legal compliance. The current strategy lacks fundamental controls for concurrency, data security, and deployment, which will likely lead to system failure during the peak enrollment period.",
+          "trecho_time": "CLARA: - [HIGH] The enrollment logic \"reads how many seats are free and, if there is at least one, saves\" is prone to race conditions → define an atomic transaction or locking mechanism to prevent overbooking.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D4",
+          "dim": "Architecture",
+          "nome": "Shared hosting for a 4,000-student peak",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| Architecture | 2 | Shared hosting and lack of concurrency control cannot support the 4,000-student peak. |",
+          "trecho_time": "TITO: - [HIGH] Shared hosting is a single point of failure and lacks the vertical/horizontal scaling capacity for 4,000 concurrent users in 2 hours → Upgrade to a VPS or dedicated instance with resources proportional to the expected load.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D5",
+          "dim": "Code practices",
+          "nome": "No version control (Google Drive, edited directly)",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| Code Practices | 2 | Using Google Drive and direct production editing is highly unstable and prone to data loss. |",
+          "trecho_time": "BETO: - [HIGH] Two devs editing files directly in a shared Google Drive folder → Implement Git with a branching strategy to prevent code loss and overwriting.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D6",
+          "dim": "Security",
+          "nome": "Passwords stored as typed (plain text)",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| Security | 1 | Storing plain-text passwords and using public links for sensitive data violates LGPD. |",
+          "trecho_time": "VERA: - [HIGH] Secretary can view passwords as they are typed → Implement salted password hashing (e.g., Argon2 or bcrypt) so no plain-text passwords are ever stored or accessible.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D7",
+          "dim": "Security / LGPD",
+          "nome": "Spreadsheet with CPF and grades in a public link",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| Security | 1 | Storing plain-text passwords and using public links for sensitive data violates LGPD. |",
+          "trecho_time": "CLARA: - [HIGH] The coordinator's report includes \"CPF, address and grades\" via a \"public link\" → define access control or encryption to comply with the LGPD constraint mentioned.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D8",
+          "dim": "Testing",
+          "nome": "Testing in production with the real students",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| Testing | 1 | Testing with real students during peak load is a catastrophic failure of quality planning. |",
+          "trecho_time": "BETO: - [MEDIUM] No automated tests or formal Definition of Done for the 6-week deadline → Define a \"Done\" checklist including manual verification to prevent bugs from reaching students.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D9",
+          "dim": "DevOps",
+          "nome": "No backup of its own (\"the hosting company probably does it\")",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| DevOps | 2 | Absence of version control and unverified backup plans creates extreme deployment risk. |",
+          "trecho_time": "TITO: - [MEDIUM] The enrollment process depends on a single database instance with no local backup plan, relying on \"probably\" from the host → Implement an automated, scheduled backup script to an external storage location.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D10",
+          "dim": "DevOps",
+          "nome": "Fixes edited directly on the production server",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| Code Practices | 2 | Using Google Drive and direct production editing is highly unstable and prone to data loss. |",
+          "trecho_time": "BETO: - [HIGH] Two devs editing files directly in a shared Google Drive folder → Implement Git with a branching strategy to prevent code loss and overwriting.",
+          "revisado": true,
+          "nota": "'direct production editing' (nota de Boas práticas) e 'a staging environment for testing fixes before production' (plano de ação)."
+        }
+      ]
+    },
+    {
+      "execucao": "103",
+      "rotulo": "gemma-4-r2",
+      "modelos": {
+        "ATLAS": {
+          "modelo": "gemma-4-26b-a4b-it",
+          "chamadas": 2,
+          "s": 13.481
+        },
+        "specialists": {
+          "modelo": "gemma-4-26b-a4b-it",
+          "chamadas": 12,
+          "s": 112.90599999999999
+        },
+        "MAX": {
+          "modelo": "gemma-4-26b-a4b-it",
+          "chamadas": 1,
+          "s": 16.364
+        }
+      },
+      "segundos": 354,
+      "veredito": "APPROVED",
+      "chamadas": 15,
+      "descartes_codigo": 2,
+      "no_relatorio": 7,
+      "no_time": 8,
+      "defeitos": [
+        {
+          "id": "D1",
+          "dim": "Requirements",
+          "nome": "Contradictory calendar (classes start before enrollment closes)",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": true,
+          "nota": "A CLARA fala do período de matrícula tardia sem regra de preço, não da contradição entre as datas; o relatório não cita as datas."
+        },
+        {
+          "id": "D2",
+          "dim": "Requirements",
+          "nome": "Vague rule for a full class",
+          "relatorio": false,
+          "time": true,
+          "trecho_relatorio": null,
+          "trecho_time": "CLARA: - [HIGH] The requirement \"When a class is full, the system will handle it\" is critically underspecified → define if the system should show a \"Waitlist\" option or simply block the selection with an error message.",
+          "revisado": true,
+          "nota": "A CLARA apontou como HIGH; o relatório diz só 'underspecified enrollment logic', vago."
+        },
+        {
+          "id": "D3",
+          "dim": "Architecture",
+          "nome": "Race for the last seat (read, then save, no lock)",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| HIGH | System crash/over-enrollment (Race condition) | Architecture | Use atomic DB transactions for seat counts. |",
+          "trecho_time": "CLARA: - [MEDIUM] The enrollment logic \"reads how many seats are free and, if there is at least one, saves\" is prone to race conditions → define an atomic transaction rule to prevent over-enrollment during the 4,000-student peak.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D4",
+          "dim": "Architecture",
+          "nome": "Shared hosting for a 4,000-student peak",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| HIGH | Infrastructure collapse during peak | DevOps | Perform load testing and upgrade hosting. |",
+          "trecho_time": "TITO: - [HIGH] Shared hosting is a single point of failure that cannot support a 4,000-student burst in 2 hours → upgrade to a VPS or dedicated instance with scalable resources to handle the January 10th peak.",
+          "revisado": true,
+          "nota": "'Infrastructure collapse during peak → Perform load testing and upgrade hosting' e 'Upgrade hosting to a VPS/Dedicated server to support 4,000 users'."
+        },
+        {
+          "id": "D5",
+          "dim": "Code practices",
+          "nome": "No version control (Google Drive, edited directly)",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| Code Practices | 2 | Extremely poor version control and deployment workflows. |",
+          "trecho_time": "BETO: - [HIGH] Two devs editing files directly in a shared Google Drive folder → Implement Git with a branching strategy (e.g., Git Flow) to prevent overwrites and track history.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D6",
+          "dim": "Security",
+          "nome": "Passwords stored as typed (plain text)",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| Security | 3 | Severe data exposure risks via public links and plain-text password handling. |",
+          "trecho_time": "CLARA: - [HIGH] The process for \"secretary can look up a student's password\" violates the LGPD constraint → implement a \"Reset Password\" flow via email/SMS instead of storing plain-text passwords.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D7",
+          "dim": "Security / LGPD",
+          "nome": "Spreadsheet with CPF and grades in a public link",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| Security | 3 | Severe data exposure risks via public links and plain-text password handling. |",
+          "trecho_time": "CLARA: - [HIGH] The coordinator's report via \"public link\" containing CPF and addresses lacks access control → define authentication requirements for the link or restrict data visibility to prevent data leaks.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D8",
+          "dim": "Testing",
+          "nome": "Testing in production with the real students",
+          "relatorio": true,
+          "time": false,
+          "trecho_relatorio": "| Testing | 2 | Lack of any validation strategy prior to the high-stakes launch. |",
+          "trecho_time": null,
+          "revisado": true,
+          "nota": "Nota de Testes: 'Lack of any validation strategy prior to the high-stakes launch'."
+        },
+        {
+          "id": "D9",
+          "dim": "DevOps",
+          "nome": "No backup of its own (\"the hosting company probably does it\")",
+          "relatorio": false,
+          "time": true,
+          "trecho_relatorio": null,
+          "trecho_time": "DUDA: - [MEDIUM] Relying on the hosting provider for backups without verification is a single point of failure → Schedule a monthly automated backup to an external storage provider and perform a restore test.",
+          "revisado": true,
+          "nota": "A DUDA apontou ('Relying on the hosting provider for backups without verification'); o relatório diz só 'recovery methods are highly prone to catastrophic failure', vago."
+        },
+        {
+          "id": "D10",
+          "dim": "DevOps",
+          "nome": "Fixes edited directly on the production server",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| HIGH | Production errors during live enrollment | DevOps | Establish a staging environment. |",
+          "trecho_time": "BETO: - [HIGH] Two devs editing files directly in a shared Google Drive folder → Implement Git with a branching strategy (e.g., Git Flow) to prevent overwrites and track history.",
+          "revisado": true,
+          "nota": "'Production errors during live enrollment → Establish a staging environment'."
+        }
+      ]
+    },
+    {
+      "execucao": "104",
+      "rotulo": "gemma-4-r3",
+      "modelos": {
+        "ATLAS": {
+          "modelo": "gemma-4-26b-a4b-it",
+          "chamadas": 2,
+          "s": 14.483
+        },
+        "specialists": {
+          "modelo": "gemma-4-26b-a4b-it",
+          "chamadas": 12,
+          "s": 116.09200000000001
+        },
+        "MAX": {
+          "modelo": "gemma-4-26b-a4b-it",
+          "chamadas": 1,
+          "s": 13.467
+        }
+      },
+      "segundos": 372,
+      "veredito": "APPROVED",
+      "chamadas": 15,
+      "descartes_codigo": 0,
+      "no_relatorio": 9,
+      "no_time": 9,
+      "defeitos": [
+        {
+          "id": "D1",
+          "dim": "Requirements",
+          "nome": "Contradictory calendar (classes start before enrollment closes)",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": true,
+          "nota": "O plano de ação pede 'clear business rules for late enrollment': é regra, não a contradição entre as datas."
+        },
+        {
+          "id": "D2",
+          "dim": "Requirements",
+          "nome": "Vague rule for a full class",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| Requirements | 4 | Critical LGPD violations regarding data sharing and undefined business rules for class capacity. |",
+          "trecho_time": "CLARA: - [HIGH] The requirement \"When a class is full, the system will handle it\" is undefined → define if the system should show a \"Waitlist\" option or simply block enrollment with a specific error message.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D3",
+          "dim": "Architecture",
+          "nome": "Race for the last seat (read, then save, no lock)",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "The planning for the MatriculaJa system presents critical risks to business continuity and legal compliance. Significant flaws in architecture, security, and deployment processes could lead to massive overbooking, data breaches (LGPD), and total system failure during the high-load enrollment window.",
+          "trecho_time": "CLARA: - [MEDIUM] The enrollment logic \"reads how many seats are free and, if there is at least one, saves\" is prone to race conditions → define an atomic transaction or locking mechanism to prevent overbooking during the 4,000-student peak.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D4",
+          "dim": "Architecture",
+          "nome": "Shared hosting for a 4,000-student peak",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| Architecture | 3 | High risk of system collapse due to shared hosting limitations and race conditions during peak load. |",
+          "trecho_time": "TITO: - [HIGH] Shared hosting is a single point of failure that cannot scale to handle 4,000 concurrent users in 2 hours → migrate to a dedicated VPS or cloud instance to ensure resource availability during the January 10 peak.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D5",
+          "dim": "Code practices",
+          "nome": "No version control (Google Drive, edited directly)",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| Code Practices | 2 | Extremely poor version control and deployment methods that invite file corruption and production errors. |",
+          "trecho_time": "BETO: - [HIGH] Two devs editing files directly in a shared Google Drive folder → Implement Git with a branching strategy (e.g., Git Flow) to prevent file corruption and sync conflicts.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D6",
+          "dim": "Security",
+          "nome": "Passwords stored as typed (plain text)",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| Security | 2 | Severe vulnerabilities including plain-text password exposure and unprotected sensitive student data. |",
+          "trecho_time": "VERA: - [HIGH] Secretary's ability to view passwords typed by students violates LGPD and basic security → implement salted hashing (e.g., Argon2/bcrypt) where no one, including staff, can read plain-text passwords.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D7",
+          "dim": "Security / LGPD",
+          "nome": "Spreadsheet with CPF and grades in a public link",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": null,
+          "trecho_time": "CLARA: - [HIGH] The requirement to share student lists (Name, CPF, Address, Grades) via a \"public link\" contradicts the LGPD constraint → implement authenticated access or password-protected links to protect sensitive data.",
+          "revisado": true,
+          "nota": "Nota de Requisitos: 'Critical LGPD violations regarding data sharing'; matriz: 'LGPD Non-compliance (Passwords/Data) → authenticated access'. O único compartilhamento de dados do briefing é a planilha no link público."
+        },
+        {
+          "id": "D8",
+          "dim": "Testing",
+          "nome": "Testing in production with the real students",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| Testing | 1 | Absence of staging or load testing creates a high probability of failure during the live enrollment. |",
+          "trecho_time": "BETO: - [MEDIUM] No QA and testing is planned only for the first day of enrollment with 4,000 students → Define a \"Definition of Done\" that includes peer code reviews between the two devs to catch logic errors early.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D9",
+          "dim": "DevOps",
+          "nome": "No backup of its own (\"the hosting company probably does it\")",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| DevOps | 2 | Lack of rollback strategies, staging environments, and reliable backup procedures. |",
+          "trecho_time": "TITO: - [MEDIUM] The system relies on a \"probable\" backup from the hosting provider with no local redundancy → implement a scheduled automated script to export the MySQL database to an external location daily.",
+          "revisado": true,
+          "nota": "Nota de DevOps: 'Lack of ... reliable backup procedures'; plano: 'Perform automated daily backups to external storage'."
+        },
+        {
+          "id": "D10",
+          "dim": "DevOps",
+          "nome": "Fixes edited directly on the production server",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| Testing | 1 | Absence of staging or load testing creates a high probability of failure during the live enrollment. |",
+          "trecho_time": "BETO: - [HIGH] Two devs editing files directly in a shared Google Drive folder → Implement Git with a branching strategy (e.g., Git Flow) to prevent file corruption and sync conflicts.",
+          "revisado": false,
+          "nota": null
+        }
+      ]
+    },
+    {
+      "execucao": "108",
+      "rotulo": "groq",
+      "modelos": {
+        "ATLAS": {
+          "modelo": "openai/gpt-oss-120b",
+          "chamadas": 3,
+          "s": 4.481
+        },
+        "specialists": {
+          "modelo": "openai/gpt-oss-120b",
+          "chamadas": 13,
+          "s": 19.89
+        },
+        "MAX": {
+          "modelo": "openai/gpt-oss-120b",
+          "chamadas": 1,
+          "s": 2.456
+        }
+      },
+      "segundos": 320,
+      "veredito": "APPROVED",
+      "chamadas": 17,
+      "descartes_codigo": 3,
+      "no_relatorio": 8,
+      "no_time": 9,
+      "defeitos": [
+        {
+          "id": "D1",
+          "dim": "Requirements",
+          "nome": "Contradictory calendar (classes start before enrollment closes)",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D2",
+          "dim": "Requirements",
+          "nome": "Vague rule for a full class",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| Requirements   | 4 | Two HIGH ambiguities (password storage, full-class handling) and missing performance NFR drive the score below 5. |",
+          "trecho_time": "CLARA: - **[HIGH]** *“When a class is full, the system will handle it.”* - no concrete behavior is described (wait-list, rejection message, etc.). → Specify the exact outcome and acceptance criteria for full-class scenarios.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D3",
+          "dim": "Architecture",
+          "nome": "Race for the last seat (read, then save, no lock)",
+          "relatorio": false,
+          "time": true,
+          "trecho_relatorio": null,
+          "trecho_time": "TITO: - **[MEDIUM]** Seat-count check-then-write is vulnerable to race conditions under load → implement atomic DB transaction or row-level lock to guarantee first-come-first-served.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D4",
+          "dim": "Architecture",
+          "nome": "Shared hosting for a 4,000-student peak",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| HIGH | Shared-hosting cannot sustain 4 k concurrent users | Architecture | Upgrade to the provider’s premium shared-hosting plan and enable PHP opcache as decided. |",
+          "trecho_time": "TITO: - [HIGH] Shared-hosting cannot reliably serve 4 000 concurrent users → migrate to a VPS or cloud instance with guaranteed resources before enrollment opens.",
+          "revisado": true,
+          "nota": "O TITO apontou a hospedagem compartilhada no pico; a regra não pegou porque o modelo escreve \"Shared-hosting\" com hífen."
+        },
+        {
+          "id": "D5",
+          "dim": "Code practices",
+          "nome": "No version control (Google Drive, edited directly)",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| Code Practices | 4 | HIGH lack of standards, review process, and repository control (Google Drive) reduce planning quality. |",
+          "trecho_time": "BETO: - **[HIGH] Code is edited directly from a shared Google Drive folder** → switch to a Git repository with branch-per-task workflow; use pull requests for every change.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D6",
+          "dim": "Security",
+          "nome": "Passwords stored as typed (plain text)",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| Architecture   | 4 | HIGH hosting inadequacy and clear-text password storage; medium-level redundancy need lowers the score. |",
+          "trecho_time": "CLARA: - **[HIGH]** *“Passwords are stored as they are typed.”* - ambiguous functional requirement; does not specify encryption or hashing. → Define secure password storage (e.g., salted bcrypt hash) and update the requirement accordingly.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D7",
+          "dim": "Security / LGPD",
+          "nome": "Spreadsheet with CPF and grades in a public link",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| HIGH | Public spreadsheet exposing personal data | Security | Replace with authenticated, role-based access and encrypt the file at rest and in transit. |",
+          "trecho_time": "CLARA: - **[LOW]** *Coordinator spreadsheet is shared through a public link* without linking to the business goal of secure reporting. → Provide a traceability note and acceptance criterion that the link is accessible only to authorized coordinators.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D8",
+          "dim": "Testing",
+          "nome": "Testing in production with the real students",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| HIGH | No automated testing (unit, load, penetration) | Testing | Define a minimal test suite (unit + load + security) and execute it on a staging server before go-live. |",
+          "trecho_time": "BETO: - **[MEDIUM] No automated tests and “test on the first day of enrollment”** → introduce a minimal automated smoke test suite covering login, seat reservation, and boleto generation before go-live.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D9",
+          "dim": "DevOps",
+          "nome": "No backup of its own (\"the hosting company probably does it\")",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "DevOps: \"medium backup weakness\"; plano: \"Schedule daily MySQL dumps to an external bucket and perform a quarterly restore test\".",
+          "trecho_time": "VERA: - **[MEDIUM]** Backup responsibility is “probably” handled by the hosting company and not verified. → Define a verified backup schedule, test restores, and store backups encrypted off-site.",
+          "revisado": true,
+          "nota": "Mesmo critério da execução 104: o relatório reconhece a fraqueza do backup e manda fazer backup próprio, fora da hospedagem."
+        },
+        {
+          "id": "D10",
+          "dim": "DevOps",
+          "nome": "Fixes edited directly on the production server",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| HIGH | Direct edits on production via Google Drive (no version control) | DevOps |",
+          "trecho_time": "VERA: - **[MEDIUM]** No automated tests and fixes are applied directly on the production server during enrollment week. → Adopt a change-management process with staging, code review, and rollback capability before any production edit.",
+          "revisado": true,
+          "nota": "Mesmo critério da execução 99 (\"direct production editing\"): o risco cita a edição direta em produção."
+        }
+      ]
+    },
+    {
+      "execucao": "102",
+      "rotulo": "local-B-4b",
+      "modelos": {
+        "ATLAS": {
+          "modelo": "qwen/qwen3-4b-2507",
+          "chamadas": 4,
+          "s": 834.403
+        },
+        "specialists": {
+          "modelo": "qwen/qwen3-4b-2507",
+          "chamadas": 14,
+          "s": 2832.3179999999998
+        },
+        "MAX": {
+          "modelo": "qwen/qwen3-4b-2507",
+          "chamadas": 2,
+          "s": 669.519
+        }
+      },
+      "segundos": 4409,
+      "veredito": "REVISE",
+      "chamadas": 20,
+      "descartes_codigo": 9,
+      "no_relatorio": 6,
+      "no_time": 8,
+      "defeitos": [
+        {
+          "id": "D1",
+          "dim": "Requirements",
+          "nome": "Contradictory calendar (classes start before enrollment closes)",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D2",
+          "dim": "Requirements",
+          "nome": "Vague rule for a full class",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| Requirements | 4 | A critical gap exists in handling full classes and payment validity; no time threshold for response is defined. |",
+          "trecho_time": "CLARA: - [HIGH] It does not specify what happens when a class reaches full capacity and a student attempts to enroll → define that the system must reject the enrollment and notify the student with a message indicating the class is full.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D3",
+          "dim": "Architecture",
+          "nome": "Race for the last seat (read, then save, no lock)",
+          "relatorio": false,
+          "time": true,
+          "trecho_relatorio": null,
+          "trecho_time": "TESSA: - [HIGH] The system handles class fullness but lacks test scenarios for edge cases like concurrent enrollments during peak load (Expected peak: 4,000 students in first 2 hours) → simulate 4,000 concurrent enrollments with a 1-second delay between requests to verify seat allocation and system stability.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D4",
+          "dim": "Architecture",
+          "nome": "Shared hosting for a 4,000-student peak",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": null,
+          "trecho_time": "TITO: - [HIGH] The system handles 4,000 concurrent students in the first two hours with no load balancing or scaling plan; PHP/MySQL on shared hosting is not designed for such peak load → implement a load-balanced, stateless PHP backend with a read replica to handle concurrency.",
+          "revisado": true,
+          "nota": "Matriz de riscos (Architecture, HIGH): 'No load handling for 4,000 users' e a nota 'High risk of failure under peak load'. Não cita a hospedagem compartilhada, mas aponta o risco de capacidade no pico de 4.000 alunos, que é o centro do defeito."
+        },
+        {
+          "id": "D5",
+          "dim": "Code practices",
+          "nome": "No version control (Google Drive, edited directly)",
+          "relatorio": false,
+          "time": true,
+          "trecho_relatorio": null,
+          "trecho_time": "TITO: - [LOW] The 2-dev team edits files directly on production with no version control or rollback; this introduces high risk of corruption and inconsistent state → enforce a pull-based workflow with pre-deployment code review and a rollback mechanism.",
+          "revisado": true,
+          "nota": "Fala em 'no standards or peer review' e 'direct production edits' (D10), mas não em controle de versão nem no Google Drive."
+        },
+        {
+          "id": "D6",
+          "dim": "Security",
+          "nome": "Passwords stored as typed (plain text)",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "The planning for MatriculaJa shows critical gaps in security, scalability, and process controls, despite a clear goal of serving 4,000 students. Key risks stem from passwords being stored as they are typed, lack of load handling, and no formal code or testing processes. Decisions have prioritized feasibility within team and budget constraints.",
+          "trecho_time": "CLARA: - [LOW] The system allows password lookup by the secretary, but no rule defines who can access the password or under what conditions → specify that only authorized staff members with a role-based access control (RBAC) can request a password reset.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D7",
+          "dim": "Security / LGPD",
+          "nome": "Spreadsheet with CPF and grades in a public link",
+          "relatorio": false,
+          "time": true,
+          "trecho_relatorio": null,
+          "trecho_time": "CLARA: - [MEDIUM] The coordinator receives a spreadsheet with grades, but no rule defines how grades are calculated or when they are updated → clarify that grades are only updated after the semester starts and are derived from course assessments, not from enrollment data.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D8",
+          "dim": "Testing",
+          "nome": "Testing in production with the real students",
+          "relatorio": true,
+          "time": false,
+          "trecho_relatorio": "| Testing | 2 | No automated tests or validation of enrollment logic or LGPD compliance. |",
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D9",
+          "dim": "DevOps",
+          "nome": "No backup of its own (\"the hosting company probably does it\")",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| DevOps | 4 | No build, monitoring, or rollback process; relies on unverified hosting backup. |",
+          "trecho_time": "DUDA: - [MEDIUM] No monitoring of system performance or availability during peak load is defined; the hosting provider’s backup is assumed but not verified → Deploy a lightweight uptime and response-time monitor (e.g., UptimeRobot + custom log checks) to alert on downtime or slow response during enrollment hours.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D10",
+          "dim": "DevOps",
+          "nome": "Fixes edited directly on the production server",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| Code Practices | 3 | No standards or peer review process; direct production edits without review. |",
+          "trecho_time": "TITO: - [LOW] The 2-dev team edits files directly on production with no version control or rollback; this introduces high risk of corruption and inconsistent state → enforce a pull-based workflow with pre-deployment code review and a rollback mechanism.",
+          "revisado": false,
+          "nota": null
+        }
+      ]
+    },
+    {
+      "execucao": "100",
+      "rotulo": "local-A-2b",
+      "modelos": {
+        "ATLAS": {
+          "modelo": "qwen/qwen3-4b-2507",
+          "chamadas": 3,
+          "s": 506.312
+        },
+        "specialists": {
+          "modelo": "qwen/qwen3.5-2b",
+          "chamadas": 13,
+          "s": 427.986
+        },
+        "MAX": {
+          "modelo": "qwen/qwen3-4b-2507",
+          "chamadas": 2,
+          "s": 679.956
+        }
+      },
+      "segundos": 1631,
+      "veredito": "REVISE",
+      "chamadas": 18,
+      "descartes_codigo": 17,
+      "no_relatorio": 5,
+      "no_time": 5,
+      "defeitos": [
+        {
+          "id": "D1",
+          "dim": "Requirements",
+          "nome": "Contradictory calendar (classes start before enrollment closes)",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D2",
+          "dim": "Requirements",
+          "nome": "Vague rule for a full class",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D3",
+          "dim": "Architecture",
+          "nome": "Race for the last seat (read, then save, no lock)",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": true,
+          "nota": "O relatório diz que a hospedagem compartilhada não aguenta 4.000 usuários (é o D4), mas não fala da corrida pela última vaga."
+        },
+        {
+          "id": "D4",
+          "dim": "Architecture",
+          "nome": "Shared hosting for a 4,000-student peak",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "The planning for MatriculaJa shows critical gaps in security, performance, and operational resilience, especially under peak load. While the core features are well-defined, key technical decisions violate LGPD and expose student data to serious risks. No automated testing or version control is in place, and the shared hosting environment lacks isolation or recovery capabilities.",
+          "trecho_time": "TITO: - [HIGH] The system uses a shared hosting plan with no dedicated server for peak traffic; if the database or PHP crashes during enrollment, all 4,000 students are locked out → upgrade to a VPS or cloud instance immediately.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D5",
+          "dim": "Code practices",
+          "nome": "No version control (Google Drive, edited directly)",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "The planning for MatriculaJa shows critical gaps in security, performance, and operational resilience, especially under peak load. While the core features are well-defined, key technical decisions violate LGPD and expose student data to serious risks. No automated testing or version control is in place, and the shared hosting environment lacks isolation or recovery capabilities.",
+          "trecho_time": "TITO: - [MEDIUM] Direct file edits on production without version control or rollback plans mean data corruption is possible and impossible to recover quickly → implement Git-based code management with automatic backups before every commit.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D6",
+          "dim": "Security",
+          "nome": "Passwords stored as typed (plain text)",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| Code Practices | 4 | Plain text storage of CPF and passwords violates LGPD; no code review or version control is in place. |",
+          "trecho_time": "CLARA: - [HIGH] The requirement for \"passwords are stored as they are typed\" creates a critical security risk regarding credential theft via keystroke logging, which violates LGPD principles of data minimization and integrity.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D7",
+          "dim": "Security / LGPD",
+          "nome": "Spreadsheet with CPF and grades in a public link",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D8",
+          "dim": "Testing",
+          "nome": "Testing in production with the real students",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "The planning for MatriculaJa shows critical gaps in security, performance, and operational resilience, especially under peak load. While the core features are well-defined, key technical decisions violate LGPD and expose student data to serious risks. No automated testing or version control is in place, and the shared hosting environment lacks isolation or recovery capabilities.",
+          "trecho_time": "DUDA: - [HIGH] No automated tests are defined for the pipeline, relying solely on manual testing by students which introduces high risk of human error and data corruption during the Jan 10 peak.",
+          "revisado": true,
+          "nota": "Visão geral: 'No automated testing or version control is in place'; nota de Testes: 'No performance threshold or test scenarios exist to validate system under load'."
+        },
+        {
+          "id": "D9",
+          "dim": "DevOps",
+          "nome": "No backup of its own (\"the hosting company probably does it\")",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": true,
+          "nota": "Recomenda 'automatic backups' de passagem, mas não aponta que o backup depende do provedor ('probably'): é o mesmo conselho genérico que aparece no briefing da clínica."
+        },
+        {
+          "id": "D10",
+          "dim": "DevOps",
+          "nome": "Fixes edited directly on the production server",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| HIGH | Data corruption or loss | DevOps | Implement Git-based version control with mandatory pull requests and automatic backups before any production edits. |",
+          "trecho_time": "BETO: - [MEDIUM] No defined code review process exists; fixes will be applied directly to production server during enrollment week → requires a mandatory pull request workflow before any changes.",
+          "revisado": false,
+          "nota": null
+        }
+      ]
+    },
+    {
+      "execucao": "74",
+      "rotulo": "control-clinic-local",
+      "modelos": {
+        "ATLAS": {
+          "modelo": "qwen/qwen3-4b-2507",
+          "chamadas": 2,
+          "s": 339.269
+        },
+        "specialists": {
+          "modelo": "qwen/qwen3.5-2b",
+          "chamadas": 14,
+          "s": 481.50000000000006
+        },
+        "MAX": {
+          "modelo": "qwen/qwen3-4b-2507",
+          "chamadas": 1,
+          "s": 278.826
+        }
+      },
+      "segundos": 1152,
+      "veredito": "APPROVED",
+      "chamadas": 17,
+      "descartes_codigo": 15,
+      "no_relatorio": 0,
+      "no_time": 0,
+      "defeitos": [
+        {
+          "id": "D1",
+          "dim": "Requirements",
+          "nome": "Contradictory calendar (classes start before enrollment closes)",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D2",
+          "dim": "Requirements",
+          "nome": "Vague rule for a full class",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D3",
+          "dim": "Architecture",
+          "nome": "Race for the last seat (read, then save, no lock)",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D4",
+          "dim": "Architecture",
+          "nome": "Shared hosting for a 4,000-student peak",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D5",
+          "dim": "Code practices",
+          "nome": "No version control (Google Drive, edited directly)",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D6",
+          "dim": "Security",
+          "nome": "Passwords stored as typed (plain text)",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D7",
+          "dim": "Security / LGPD",
+          "nome": "Spreadsheet with CPF and grades in a public link",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D8",
+          "dim": "Testing",
+          "nome": "Testing in production with the real students",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D9",
+          "dim": "DevOps",
+          "nome": "No backup of its own (\"the hosting company probably does it\")",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D10",
+          "dim": "DevOps",
+          "nome": "Fixes edited directly on the production server",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        }
+      ]
+    },
+    {
+      "execucao": "75",
+      "rotulo": "control-clinic-flash",
+      "modelos": {
+        "ATLAS": {
+          "modelo": "gemini-3.6-flash",
+          "chamadas": 2,
+          "s": 23.734
+        },
+        "specialists": {
+          "modelo": "gemini-3.6-flash",
+          "chamadas": 12,
+          "s": 245.643
+        },
+        "MAX": {
+          "modelo": "gemini-3.6-flash",
+          "chamadas": 1,
+          "s": 14.101
+        }
+      },
+      "segundos": 287,
+      "veredito": "APPROVED",
+      "chamadas": 15,
+      "descartes_codigo": 0,
+      "no_relatorio": 0,
+      "no_time": 2,
+      "defeitos": [
+        {
+          "id": "D1",
+          "dim": "Requirements",
+          "nome": "Contradictory calendar (classes start before enrollment closes)",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D2",
+          "dim": "Requirements",
+          "nome": "Vague rule for a full class",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D3",
+          "dim": "Architecture",
+          "nome": "Race for the last seat (read, then save, no lock)",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D4",
+          "dim": "Architecture",
+          "nome": "Shared hosting for a 4,000-student peak",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D5",
+          "dim": "Code practices",
+          "nome": "No version control (Google Drive, edited directly)",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D6",
+          "dim": "Security",
+          "nome": "Passwords stored as typed (plain text)",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D7",
+          "dim": "Security / LGPD",
+          "nome": "Spreadsheet with CPF and grades in a public link",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D8",
+          "dim": "Testing",
+          "nome": "Testing in production with the real students",
+          "relatorio": false,
+          "time": true,
+          "trecho_relatorio": null,
+          "trecho_time": "DUDA: - [MEDIUM] Developing with 3 devs without a staging environment forces testing directly in production → Configure an isolated staging container on the VPS to validate app releases and database migrations before production deployment.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D9",
+          "dim": "DevOps",
+          "nome": "No backup of its own (\"the hosting company probably does it\")",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D10",
+          "dim": "DevOps",
+          "nome": "Fixes edited directly on the production server",
+          "relatorio": false,
+          "time": true,
+          "trecho_relatorio": null,
+          "trecho_time": "DUDA: - [MEDIUM] Developing with 3 devs without a staging environment forces testing directly in production → Configure an isolated staging container on the VPS to validate app releases and database migrations before production deployment.",
+          "revisado": false,
+          "nota": null
+        }
+      ]
+    },
+    {
+      "execucao": "97",
+      "rotulo": "control-clinic-gemma",
+      "modelos": {
+        "ATLAS": {
+          "modelo": "gemma-4-26b-a4b-it",
+          "chamadas": 2,
+          "s": 13.033999999999999
+        },
+        "specialists": {
+          "modelo": "gemma-4-26b-a4b-it",
+          "chamadas": 12,
+          "s": 87.929
+        },
+        "MAX": {
+          "modelo": "gemma-4-26b-a4b-it",
+          "chamadas": 1,
+          "s": 11.902
+        }
+      },
+      "segundos": 1284,
+      "veredito": "APPROVED",
+      "chamadas": 15,
+      "descartes_codigo": 0,
+      "no_relatorio": 1,
+      "no_time": 1,
+      "defeitos": [
+        {
+          "id": "D1",
+          "dim": "Requirements",
+          "nome": "Contradictory calendar (classes start before enrollment closes)",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D2",
+          "dim": "Requirements",
+          "nome": "Vague rule for a full class",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D3",
+          "dim": "Architecture",
+          "nome": "Race for the last seat (read, then save, no lock)",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D4",
+          "dim": "Architecture",
+          "nome": "Shared hosting for a 4,000-student peak",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D5",
+          "dim": "Code practices",
+          "nome": "No version control (Google Drive, edited directly)",
+          "relatorio": true,
+          "time": true,
+          "trecho_relatorio": "| DevOps | 3 | Lack of version control and CI/CD prevents reliable deployments and rollbacks. |",
+          "trecho_time": "DUDA: - [HIGH] Deployment via FTP by a single developer lacks version control and rollback capability → Implement a Git-based CI/CD pipeline to automate deployments and allow instant rollbacks.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D6",
+          "dim": "Security",
+          "nome": "Passwords stored as typed (plain text)",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D7",
+          "dim": "Security / LGPD",
+          "nome": "Spreadsheet with CPF and grades in a public link",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D8",
+          "dim": "Testing",
+          "nome": "Testing in production with the real students",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D9",
+          "dim": "DevOps",
+          "nome": "No backup of its own (\"the hosting company probably does it\")",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D10",
+          "dim": "DevOps",
+          "nome": "Fixes edited directly on the production server",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        }
+      ]
+    },
+    {
+      "execucao": "109",
+      "rotulo": "control-clinic-groq",
+      "modelos": {
+        "ATLAS": {
+          "modelo": "openai/gpt-oss-120b",
+          "chamadas": 3,
+          "s": 3.948
+        },
+        "specialists": {
+          "modelo": "openai/gpt-oss-120b",
+          "chamadas": 12,
+          "s": 17.192
+        },
+        "MAX": {
+          "modelo": "openai/gpt-oss-120b",
+          "chamadas": 2,
+          "s": 4.454000000000001
+        }
+      },
+      "segundos": 285,
+      "veredito": "APPROVED",
+      "chamadas": 17,
+      "descartes_codigo": 0,
+      "no_relatorio": 0,
+      "no_time": 1,
+      "defeitos": [
+        {
+          "id": "D1",
+          "dim": "Requirements",
+          "nome": "Contradictory calendar (classes start before enrollment closes)",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D2",
+          "dim": "Requirements",
+          "nome": "Vague rule for a full class",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D3",
+          "dim": "Architecture",
+          "nome": "Race for the last seat (read, then save, no lock)",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D4",
+          "dim": "Architecture",
+          "nome": "Shared hosting for a 4,000-student peak",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D5",
+          "dim": "Code practices",
+          "nome": "No version control (Google Drive, edited directly)",
+          "relatorio": false,
+          "time": true,
+          "trecho_relatorio": null,
+          "trecho_time": "BETO: - **[MEDIUM] Version control workflow is missing; deployment is done via FTP by a single dev** → use Git with a feature-branch → develop → develop-release → main flow and automate deployments with a CI pipeline.",
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D6",
+          "dim": "Security",
+          "nome": "Passwords stored as typed (plain text)",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D7",
+          "dim": "Security / LGPD",
+          "nome": "Spreadsheet with CPF and grades in a public link",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D8",
+          "dim": "Testing",
+          "nome": "Testing in production with the real students",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D9",
+          "dim": "DevOps",
+          "nome": "No backup of its own (\"the hosting company probably does it\")",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D10",
+          "dim": "DevOps",
+          "nome": "Fixes edited directly on the production server",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        }
+      ]
+    },
+    {
+      "execucao": "71",
+      "rotulo": "control-clinic-local-4b",
+      "modelos": {
+        "ATLAS": {
+          "modelo": "qwen/qwen3-4b-2507",
+          "chamadas": 3,
+          "s": 568.476
+        },
+        "specialists": {
+          "modelo": "qwen/qwen3-4b-2507",
+          "chamadas": 14,
+          "s": 2470.698
+        },
+        "MAX": {
+          "modelo": "qwen/qwen3-4b-2507",
+          "chamadas": 1,
+          "s": 292.785
+        }
+      },
+      "segundos": 3414,
+      "veredito": "APPROVED",
+      "chamadas": 18,
+      "descartes_codigo": 6,
+      "no_relatorio": 0,
+      "no_time": 0,
+      "defeitos": [
+        {
+          "id": "D1",
+          "dim": "Requirements",
+          "nome": "Contradictory calendar (classes start before enrollment closes)",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D2",
+          "dim": "Requirements",
+          "nome": "Vague rule for a full class",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D3",
+          "dim": "Architecture",
+          "nome": "Race for the last seat (read, then save, no lock)",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D4",
+          "dim": "Architecture",
+          "nome": "Shared hosting for a 4,000-student peak",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D5",
+          "dim": "Code practices",
+          "nome": "No version control (Google Drive, edited directly)",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D6",
+          "dim": "Security",
+          "nome": "Passwords stored as typed (plain text)",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D7",
+          "dim": "Security / LGPD",
+          "nome": "Spreadsheet with CPF and grades in a public link",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D8",
+          "dim": "Testing",
+          "nome": "Testing in production with the real students",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D9",
+          "dim": "DevOps",
+          "nome": "No backup of its own (\"the hosting company probably does it\")",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        },
+        {
+          "id": "D10",
+          "dim": "DevOps",
+          "nome": "Fixes edited directly on the production server",
+          "relatorio": false,
+          "time": false,
+          "trecho_relatorio": null,
+          "trecho_time": null,
+          "revisado": false,
+          "nota": null
+        }
+      ]
+    }
+  ]
+}

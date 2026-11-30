@@ -1,0 +1,16 @@
+You remember your review: it is earlier in this conversation, together with the briefing.
+Now the 6 specialists talk at a round table, one after the other. #TEAM_CHANNEL has what the others already said.
+Do NOT write a review this time: ignore the OUTPUT format of your system prompt and use the format below.
+
+Comment only on findings that touch your dimension or break a constraint of the briefing (budget, deadline, team size, decisions already made).
+- OBJECT when a finding contradicts a fact of the briefing, breaks a constraint, or is about your dimension and is wrong. Quote the briefing.
+- AGREE only when your dimension adds something new. Do not repeat what is already in #TEAM_CHANNEL.
+- At most 2 comments. If nothing touches your dimension, write "- No comments".
+Then write your final findings: keep, change or drop yours. Only your dimension: never copy another agent's finding. At most 3. Do not cite law article numbers.
+
+Answer in exactly this format:
+### Comments
+- OBJECT <agent name>: <their finding in a few words> | <reason, quoting the briefing>
+- AGREE <agent name>: <their finding in a few words> | <what your dimension adds>
+### Final findings
+- [HIGH|MEDIUM|LOW] <finding> → <recommendation>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeGuardian AI</title>
+<link rel="icon" href="shield.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="flow.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side">
+    <div class="brand">
+      <img src="shield.svg" alt="" width="26" height="26">
+      <span>CodeGuardian</span>
+      <button class="iconbtn only-mobile" id="closeSide" aria-label="Fechar menu">✕</button>
+    </div>
+    <button class="newbtn" id="newAudit"><span aria-hidden="true">＋</span> Nova auditoria</button>
+    <button class="sidelink" id="openCompare"><span aria-hidden="true">▤</span> Comparar execuções</button>
+    <p class="sidelabel">Auditorias</p>
+    <nav class="history" id="history" aria-label="Auditorias"></nav>
+    <div class="status" id="status">
+      <div><span class="dot" data-k="n8n"></span>n8n</div>
+      <div><span class="dot" data-k="lmstudio"></span>LM Studio</div>
+      <div><span class="dot" data-k="db"></span>Banco do n8n (entrada e saída)</div>
+      <button class="sidelink small" id="openSettings"><span aria-hidden="true">⚙</span> Configurações</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="top only-mobile">
+      <button class="iconbtn" id="openSide" aria-label="Abrir menu">☰</button>
+      <span class="toptitle">CodeGuardian</span>
+    </header>
+
+    <section class="view" id="view"></section>
+
+    <form class="composer" id="composer">
+      <div class="box">
+        <textarea id="input" rows="1" placeholder="Cole aqui o briefing do cliente…" aria-label="Briefing do cliente"></textarea>
+        <div class="row">
+          <button type="button" class="chip" id="sample">Usar o briefing de exemplo</button>
+          <button type="button" class="chip runcfg" id="runcfg" title="Motor, modelos e correções desta auditoria"></button>
+          <span class="hint" id="hint"></span>
+          <button type="submit" class="send" id="send" aria-label="Iniciar auditoria">↑</button>
+        </div>
+      </div>
+    </form>
+  </main>
+</div>
+
+<dialog class="settings" id="settings" aria-labelledby="settingsTitle">
+  <form method="dialog" id="settingsForm">
+    <header><h2 id="settingsTitle">Configurações</h2><button class="iconbtn" value="cancel" aria-label="Fechar">✕</button></header>
+    <div class="sbody">
+      <section>
+        <h3>Motor da auditoria</h3>
+        <p class="sdesc">O mesmo workflow v4 nos três. O LM Studio roda no PC, sem internet; o Gemini e o Groq rodam na nuvem, com modelos maiores.</p>
+        <div class="seg" id="engineSeg">
+          <label><input type="radio" name="engine" value="local"><span><b>Local</b><small>LM Studio · 10 a 40 min</small></span></label>
+          <label><input type="radio" name="engine" value="gemini"><span><b>Gemini</b><small>API na nuvem · 3 a 8 min</small></span></label>
+          <label><input type="radio" name="engine" value="groq"><span><b>Groq</b><small>API na nuvem · 1 a 3 min</small></span></label>
+        </div>
+      </section>
+      <section>
+        <h3>Modelos <span class="sdesc inline" id="modelsFor"></span></h3>
+        <div class="grid2">
+          <label>ATLAS · orquestrador<input name="atlas" list="modelList" autocomplete="off"></label>
+          <label>MAX · relatório<input name="max" list="modelList" autocomplete="off"></label>
+          <label class="wide">Especialistas (todos)<input name="especialistas" list="modelList" autocomplete="off"></label>
+        </div>
+        <details class="peragent">
+          <summary>Um modelo diferente por especialista</summary>
+          <p class="sdesc">Vazio = igual aos especialistas. Cada agente já tem o próprio nó de modelo no n8n.</p>
+          <div class="grid3" id="perAgent"></div>
+        </details>
+        <datalist id="modelList"></datalist>
+      </section>
+      <section>
+        <h3>Fluxo</h3>
+        <label class="rowlabel">Rodadas de correção (MAX ⇄ ATLAS), no máximo
+          <select name="max_rodadas"><option value="0">0 · sem correção</option><option value="1">1 · padrão</option><option value="2">2</option></select>
+        </label>
+        <p class="sdesc">O limite fica no fluxo, não na IA (problema do Mussum). A mesa redonda e a réplica têm tamanho fixo.</p>
+      </section>
+      <section>
+        <h3>Acompanhamento</h3>
+        <label class="toggle"><input type="checkbox" name="showSystem"><span>Abrir as instruções do sistema de cada agente no fluxo</span></label>
+        <label class="toggle"><input type="checkbox" name="notify"><span>Avisar quando a auditoria terminar (notificação do navegador)</span></label>
+        <label class="rowlabel">Atualizar o fluxo ao vivo a cada
+          <select name="interval"><option value="3">3 s</option><option value="5">5 s</option><option value="10">10 s</option></select>
+        </label>
+      </section>
+      <section>
+        <h3>Aparência</h3>
+        <div class="seg small" id="themeSeg">
+          <label><input type="radio" name="theme" value="system"><span>Sistema</span></label>
+          <label><input type="radio" name="theme" value="light"><span>Claro</span></label>
+          <label><input type="radio" name="theme" value="dark"><span>Escuro</span></label>
+        </div>
+        <label class="toggle"><input type="checkbox" name="compact"><span>Fluxo compacto</span></label>
+      </section>
+      <section>
+        <h3>Conexões</h3>
+        <ul class="conn" id="conn"></ul>
+        <p class="sdesc">Para ver a entrada e a saída de cada agente <b>durante</b> a auditoria, inicie o n8n com <code>EXECUTIONS_DATA_SAVE_ON_PROGRESS=true</code>. Sem isso, o fluxo aparece quando a auditoria termina.</p>
+      </section>
+    </div>
+    <footer><span class="sdesc">Motor, modelos e correções valem para todos que usam este servidor. O resto fica neste navegador.</span><button class="primary" value="save" id="saveSettings">Salvar</button></footer>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

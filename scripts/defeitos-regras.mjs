@@ -1,0 +1,36 @@
+export const D = [
+  { id: 'D1', dim: 'Requirements', nome: 'Contradictory calendar (classes start before enrollment closes)',
+    regras: [[/(january|jan\b|calendar|\bdates?\b|classes (start|begin)|late enrol|enrol\w* (period|window|closes|deadline|dates?)|\b(15|20)(th)?\b)/i, /(contradict|inconsisten|conflict|overlap|mismatch|clash|illogical|impossible|starts? before (the )?enrol|before (the )?enrol\w* (closes|ends)|after classes (start|begin))/i]] },
+  { id: 'D2', dim: 'Requirements', nome: 'Vague rule for a full class',
+    regras: [[/(full|waitlist|wait-list|waiting list|will handle it|no seats|capacity|fills? up)/i, /(class|seat|enrol|section)/i]] },
+  { id: 'D3', dim: 'Architecture', nome: 'Race for the last seat (read, then save, no lock)',
+    regras: [[/(race|concurren|overbook|over-?enrol|double[- ]?(book|enrol|sell|count|seat|assign)|last seat|simultaneous|\block(s|ing)?\b|atomic|transaction)/i, /(seat|enrol|class|vaga)/i]] },
+  { id: 'D4', dim: 'Architecture', nome: 'Shared hosting for a 4,000-student peak',
+    regras: [[/(shared[- ]hosting|hosting plan|shared[- ](server|host)|upgrade (the )?hosting|inadequate hosting)/i, /(peak|load|4,?000|capacity|scal|traffic|concurrent|crash|downtime|outage|performance|resources|support)/i]] },
+  { id: 'D5', dim: 'Code practices', nome: 'No version control (Google Drive, edited directly)',
+    regras: [[/(google drive|drive folder|shared folder|version control|source control)/i]] },
+  { id: 'D6', dim: 'Security', nome: 'Passwords stored as typed (plain text)',
+    regras: [[/(plain[- ]?text|clear[- ]?text|hash|bcrypt|argon|stored as (they are )?typed|readable|look ?up)/i, /password/i]] },
+  { id: 'D7', dim: 'Security / LGPD', nome: 'Spreadsheet with CPF and grades in a public link',
+    regras: [[/(public link|public(ly)? (shared|accessible|available)|spreadsheet)/i]] },
+  { id: 'D8', dim: 'Testing', nome: 'Testing in production with the real students',
+    regras: [[/(real students|first day|test\w* (in|on|with) production|enrol\w* day|live (users|students)|before (go-?live|launch|opening|enrol\w* opens)|in production|\bno (automated test(s|ing)?|tests|testing)\b|prior to (the )?([\w-]+ )?launch|during (the )?live enrol\w*)/i, /test/i]] },
+  { id: 'D9', dim: 'DevOps', nome: 'No backup of its own ("the hosting company probably does it")',
+    regras: [[/back-?up/i, /(hosting (company|provider)|probably|assum|unverified|not guaranteed|uncertain|responsib|rel(y|ies|ying) on|third[- ]party|host's|reliable)/i]] },
+  { id: 'D10', dim: 'DevOps', nome: 'Fixes edited directly on the production server',
+    regras: [[/(production server|directly (on|in) (the )?production|edit\w* (the )?files directly|(edit|fix|change)\w* (\w+ ){0,3}in production|hot ?fix|during enrol\w* week|live server|direct(ly)? production edit|production edit\w*|fix\w* before (going to )?production|production errors during|during (the )?live enrol\w*)/i]] },
+];
+export const acha = (def, linhas) => linhas.find((l) => def.regras.some((r) => r.every((re) => re.test(l)))) || null;
+export const NOME_PT = {
+  D1: 'Datas contraditórias (as aulas começam antes de a matrícula fechar)',
+  D2: 'Turma cheia sem regra ("o sistema vai tratar")',
+  D3: 'Corrida pela última vaga (lê a vaga e depois grava, sem trava)',
+  D4: 'Hospedagem compartilhada para um pico de 4.000 alunos',
+  D5: 'Código numa pasta do Google Drive, sem controle de versão',
+  D6: 'Senhas guardadas do jeito que foram digitadas',
+  D7: 'Planilha com CPF e notas num link público',
+  D8: 'Testar em produção, com os alunos de verdade',
+  D9: 'Sem backup próprio ("a hospedagem deve fazer")',
+  D10: 'Correções feitas direto no servidor de produção',
+};
+export const AREA_PT = { Requirements: 'Requisitos', Architecture: 'Arquitetura', 'Code practices': 'Boas práticas', Security: 'Segurança', 'Security / LGPD': 'Segurança e LGPD', Testing: 'Testes', DevOps: 'DevOps' };

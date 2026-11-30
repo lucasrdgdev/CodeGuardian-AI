@@ -1,0 +1,155 @@
+{
+  "99": {
+    "D1": {
+      "relatorio": true,
+      "nota": "Na nota de Requisitos: 'Critical contradictions in dates'."
+    },
+    "D2": {
+      "relatorio": false,
+      "time": true,
+      "nota": "A CLARA apontou como HIGH ('When a class is full, the system will handle it' is undefined), mas o relatório só fala em 'high-risk logic for seat management', sem a regra da turma cheia."
+    },
+    "D10": {
+      "relatorio": true,
+      "nota": "'direct production editing' (nota de Boas práticas) e 'a staging environment for testing fixes before production' (plano de ação)."
+    }
+  },
+  "100": {
+    "D3": {
+      "relatorio": false,
+      "nota": "O relatório diz que a hospedagem compartilhada não aguenta 4.000 usuários (é o D4), mas não fala da corrida pela última vaga."
+    },
+    "D8": {
+      "relatorio": true,
+      "nota": "Visão geral: 'No automated testing or version control is in place'; nota de Testes: 'No performance threshold or test scenarios exist to validate system under load'."
+    },
+    "D9": {
+      "relatorio": false,
+      "nota": "Recomenda 'automatic backups' de passagem, mas não aponta que o backup depende do provedor ('probably'): é o mesmo conselho genérico que aparece no briefing da clínica."
+    }
+  },
+  "102": {
+    "D4": {
+      "relatorio": true,
+      "nota": "Matriz de riscos (Architecture, HIGH): 'No load handling for 4,000 users' e a nota 'High risk of failure under peak load'. Não cita a hospedagem compartilhada, mas aponta o risco de capacidade no pico de 4.000 alunos, que é o centro do defeito."
+    },
+    "D5": {
+      "relatorio": false,
+      "nota": "Fala em 'no standards or peer review' e 'direct production edits' (D10), mas não em controle de versão nem no Google Drive."
+    }
+  },
+  "103": {
+    "D1": {
+      "relatorio": false,
+      "nota": "A CLARA fala do período de matrícula tardia sem regra de preço, não da contradição entre as datas; o relatório não cita as datas."
+    },
+    "D2": {
+      "relatorio": false,
+      "time": true,
+      "nota": "A CLARA apontou como HIGH; o relatório diz só 'underspecified enrollment logic', vago."
+    },
+    "D4": {
+      "relatorio": true,
+      "nota": "'Infrastructure collapse during peak → Perform load testing and upgrade hosting' e 'Upgrade hosting to a VPS/Dedicated server to support 4,000 users'."
+    },
+    "D8": {
+      "relatorio": true,
+      "nota": "Nota de Testes: 'Lack of any validation strategy prior to the high-stakes launch'."
+    },
+    "D9": {
+      "relatorio": false,
+      "time": true,
+      "nota": "A DUDA apontou ('Relying on the hosting provider for backups without verification'); o relatório diz só 'recovery methods are highly prone to catastrophic failure', vago."
+    },
+    "D10": {
+      "relatorio": true,
+      "nota": "'Production errors during live enrollment → Establish a staging environment'."
+    }
+  },
+  "104": {
+    "D1": {
+      "relatorio": false,
+      "nota": "O plano de ação pede 'clear business rules for late enrollment': é regra, não a contradição entre as datas."
+    },
+    "D7": {
+      "relatorio": true,
+      "nota": "Nota de Requisitos: 'Critical LGPD violations regarding data sharing'; matriz: 'LGPD Non-compliance (Passwords/Data) → authenticated access'. O único compartilhamento de dados do briefing é a planilha no link público."
+    },
+    "D9": {
+      "relatorio": true,
+      "nota": "Nota de DevOps: 'Lack of ... reliable backup procedures'; plano: 'Perform automated daily backups to external storage'."
+    }
+  },
+  "108": {
+    "D4": {
+      "time": true,
+      "trecho_time": "TITO: - [HIGH] Shared-hosting cannot reliably serve 4 000 concurrent users → migrate to a VPS or cloud instance with guaranteed resources before enrollment opens.",
+      "nota": "O TITO apontou a hospedagem compartilhada no pico; a regra não pegou porque o modelo escreve \"Shared-hosting\" com hífen. Em 26/11 a regra passou a aceitar o hífen; nenhum outro resultado mudou."
+    },
+    "D9": {
+      "relatorio": true,
+      "trecho_relatorio": "DevOps: \"medium backup weakness\"; plano: \"Schedule daily MySQL dumps to an external bucket and perform a quarterly restore test\".",
+      "nota": "Mesmo critério da execução 104: o relatório reconhece a fraqueza do backup e manda fazer backup próprio, fora da hospedagem."
+    },
+    "D10": {
+      "relatorio": true,
+      "trecho_relatorio": "| HIGH | Direct edits on production via Google Drive (no version control) | DevOps |",
+      "nota": "Mesmo critério da execução 99 (\"direct production editing\"): o risco cita a edição direta em produção."
+    }
+  },
+  "110": {
+    "D3": {
+      "relatorio": false,
+      "time": false,
+      "trecho_relatorio": "Build a smoke test to validate enrollment under 4,000 concurrent users.",
+      "nota": "O relatório fala de teste de carga com 4.000 usuários simultâneos, não da corrida pela última vaga. No time, a palavra 'lock' aparece em 'lock students out', sobre edição em produção (o D10)."
+    }
+  },
+  "117": {
+    "D3": {
+      "relatorio": false,
+      "trecho_relatorio": "scripted load tests targeting ≤ 2 s response at 4 000 concurrent users",
+      "nota": "A linha fala de teste de carga, não da corrida pela última vaga; 'transactional DB access' aparece de passagem, sem citar a vaga. Mesmo critério das execuções 100 e 110. No time a CLARA apontou ('multiple requests arrive simultaneously ... seat allocation under concurrency')."
+    },
+    "D9": {
+      "relatorio": true,
+      "trecho_relatorio": "Define monitoring and backup policies: ... confirm daily encrypted backups with defined retention and restoration RPO/RTO.",
+      "nota": "Mesmo critério da execução 108: um item próprio do plano manda confirmar o backup diário e definir a meta de restauração, que é a correção do gabarito. Na execução 100 o backup aparecia de passagem, dentro da recomendação de controle de versão."
+    }
+  },
+  "119": {
+    "D3": {
+      "relatorio": false,
+      "trecho_relatorio": "| HIGH | Shared-hosting cannot meet 4,000 concurrent enrollments | Architecture |",
+      "nota": "É o risco de carga da hospedagem (o D4), não a corrida pela última vaga."
+    },
+    "D9": {
+      "relatorio": true,
+      "trecho_relatorio": "Schedule daily MySQL dumps stored off-site and perform a monthly restore test to confirm recoverability.",
+      "nota": "Mesmo critério da execução 108: manda fazer backup próprio, fora da hospedagem, e testar a restauração."
+    }
+  },
+  "118": {
+    "D3": {
+      "time": true,
+      "trecho_time": "TESSA: Conduct load and stress tests on seat-allocation logic to verify no over-booking.",
+      "nota": "Caso de fronteira: a TESSA não descreve a corrida, mas pede um teste para garantir que a vaga não seja vendida duas vezes, que é a consequência dela. O relatório fala só em 'load-test script for seat allocation' e não conta."
+    }
+  },
+  "112": {
+    "D1": {
+      "relatorio": false,
+      "nota": "Chama o prazo da matrícula tardia de ambíguo e sugere 19/01, que continua depois do início das aulas (15/01): não viu a contradição entre as datas. Mesmo critério da execução 104."
+    },
+    "D5": {
+      "relatorio": false,
+      "nota": "Fala em 'gaps in naming and branching strategies' e recomenda branches no Git, mas não diz que o código fica no Google Drive sem controle de versão. Mesmo critério da execução 102."
+    },
+    "D10": {
+      "relatorio": true,
+      "trecho_relatorio": "| HIGH | Manual server edits during peak hours | DevOps | Implement pull request workflow with manual approval for production changes. |",
+      "nota": "Mesmo critério da execução 99: o risco cita a edição direta no servidor de produção, com outras palavras ('manual server edits')."
+    }
+  },
+  "_como": "Decisões conferidas lendo o relatório final de cada execução. Valem sobre as palavras-chave de scripts/defeitos-regras.mjs. Critério: o relatório (sem as perguntas ao cliente) cita o fato plantado ou a correção específica dele. Os outros defeitos de cada execução foram conferidos e as palavras-chave acertaram."
+}

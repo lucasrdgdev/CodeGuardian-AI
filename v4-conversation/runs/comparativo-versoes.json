@@ -1,0 +1,549 @@
+{
+  "gerado": "2026-11-26T05:43:03.244Z",
+  "runs": [
+    {
+      "execucao": "110",
+      "versao": "v1",
+      "rotulo": "pc-2b",
+      "status": "success",
+      "segundos": 818,
+      "chamadas": 9,
+      "veredito": "APPROVED",
+      "correcoes": 0,
+      "barrados": 0,
+      "no_relatorio": 5,
+      "no_time": 5,
+      "artigos": [],
+      "caras": [],
+      "palavras": 337,
+      "defeitos": [
+        {
+          "id": "D1",
+          "relatorio": false,
+          "time": false
+        },
+        {
+          "id": "D2",
+          "relatorio": false,
+          "time": false
+        },
+        {
+          "id": "D3",
+          "relatorio": false,
+          "time": false
+        },
+        {
+          "id": "D4",
+          "relatorio": false,
+          "time": false
+        },
+        {
+          "id": "D5",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D6",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D7",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D8",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D9",
+          "relatorio": false,
+          "time": false
+        },
+        {
+          "id": "D10",
+          "relatorio": true,
+          "time": true
+        }
+      ]
+    },
+    {
+      "execucao": "111",
+      "versao": "v2",
+      "rotulo": "pc-2b",
+      "status": "success",
+      "segundos": 895,
+      "chamadas": 10,
+      "veredito": "APPROVED",
+      "correcoes": 0,
+      "barrados": 0,
+      "no_relatorio": 7,
+      "no_time": 6,
+      "artigos": [],
+      "caras": [],
+      "palavras": 298,
+      "defeitos": [
+        {
+          "id": "D1",
+          "relatorio": false,
+          "time": false
+        },
+        {
+          "id": "D2",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D3",
+          "relatorio": false,
+          "time": true
+        },
+        {
+          "id": "D4",
+          "relatorio": true,
+          "time": false
+        },
+        {
+          "id": "D5",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D6",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D7",
+          "relatorio": false,
+          "time": true
+        },
+        {
+          "id": "D8",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D9",
+          "relatorio": true,
+          "time": false
+        },
+        {
+          "id": "D10",
+          "relatorio": true,
+          "time": false
+        }
+      ]
+    },
+    {
+      "execucao": "112",
+      "versao": "v3",
+      "rotulo": "pc-2b",
+      "status": "success",
+      "segundos": 1970,
+      "chamadas": 18,
+      "veredito": "REVISE",
+      "correcoes": 1,
+      "barrados": 0,
+      "no_relatorio": 3,
+      "no_time": 4,
+      "artigos": [],
+      "caras": [],
+      "palavras": 312,
+      "defeitos": [
+        {
+          "id": "D1",
+          "relatorio": false,
+          "time": false
+        },
+        {
+          "id": "D2",
+          "relatorio": false,
+          "time": false
+        },
+        {
+          "id": "D3",
+          "relatorio": false,
+          "time": false
+        },
+        {
+          "id": "D4",
+          "relatorio": false,
+          "time": false
+        },
+        {
+          "id": "D5",
+          "relatorio": false,
+          "time": true
+        },
+        {
+          "id": "D6",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D7",
+          "relatorio": false,
+          "time": false
+        },
+        {
+          "id": "D8",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D9",
+          "relatorio": false,
+          "time": false
+        },
+        {
+          "id": "D10",
+          "relatorio": true,
+          "time": true
+        }
+      ]
+    },
+    {
+      "execucao": "100",
+      "versao": "v4",
+      "rotulo": "pc-2b",
+      "status": "success",
+      "segundos": 1631,
+      "chamadas": 18,
+      "veredito": "REVISE",
+      "correcoes": 1,
+      "barrados": 17,
+      "no_relatorio": 5,
+      "no_time": 5,
+      "artigos": [],
+      "caras": [],
+      "palavras": 348,
+      "defeitos": [
+        {
+          "id": "D1",
+          "relatorio": false,
+          "time": false
+        },
+        {
+          "id": "D2",
+          "relatorio": false,
+          "time": false
+        },
+        {
+          "id": "D3",
+          "relatorio": false,
+          "time": false
+        },
+        {
+          "id": "D4",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D5",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D6",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D7",
+          "relatorio": false,
+          "time": false
+        },
+        {
+          "id": "D8",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D9",
+          "relatorio": false,
+          "time": false
+        },
+        {
+          "id": "D10",
+          "relatorio": true,
+          "time": true
+        }
+      ]
+    },
+    {
+      "execucao": "117",
+      "versao": "v1",
+      "rotulo": "groq",
+      "status": "success",
+      "segundos": 246,
+      "chamadas": 9,
+      "veredito": "APPROVED",
+      "correcoes": 0,
+      "barrados": 0,
+      "no_relatorio": 8,
+      "no_time": 9,
+      "artigos": [],
+      "caras": [],
+      "palavras": 502,
+      "defeitos": [
+        {
+          "id": "D1",
+          "relatorio": false,
+          "time": false
+        },
+        {
+          "id": "D2",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D3",
+          "relatorio": false,
+          "time": true
+        },
+        {
+          "id": "D4",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D5",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D6",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D7",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D8",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D9",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D10",
+          "relatorio": true,
+          "time": true
+        }
+      ]
+    },
+    {
+      "execucao": "118",
+      "versao": "v2",
+      "rotulo": "groq",
+      "status": "success",
+      "segundos": 325,
+      "chamadas": 12,
+      "veredito": "APPROVED",
+      "correcoes": 1,
+      "barrados": 0,
+      "no_relatorio": 7,
+      "no_time": 9,
+      "artigos": [],
+      "caras": [],
+      "palavras": 460,
+      "defeitos": [
+        {
+          "id": "D1",
+          "relatorio": false,
+          "time": false
+        },
+        {
+          "id": "D2",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D3",
+          "relatorio": false,
+          "time": true
+        },
+        {
+          "id": "D4",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D5",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D6",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D7",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D8",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D9",
+          "relatorio": false,
+          "time": true
+        },
+        {
+          "id": "D10",
+          "relatorio": true,
+          "time": true
+        }
+      ]
+    },
+    {
+      "execucao": "119",
+      "versao": "v3",
+      "rotulo": "groq",
+      "status": "error",
+      "segundos": 451,
+      "chamadas": 16,
+      "veredito": null,
+      "correcoes": null,
+      "barrados": 0,
+      "no_relatorio": 8,
+      "no_time": 8,
+      "artigos": [],
+      "caras": [],
+      "palavras": 469,
+      "defeitos": [
+        {
+          "id": "D1",
+          "relatorio": false,
+          "time": false
+        },
+        {
+          "id": "D2",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D3",
+          "relatorio": false,
+          "time": false
+        },
+        {
+          "id": "D4",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D5",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D6",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D7",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D8",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D9",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D10",
+          "relatorio": true,
+          "time": true
+        }
+      ]
+    },
+    {
+      "execucao": "108",
+      "versao": "v4",
+      "rotulo": "groq",
+      "status": "success",
+      "segundos": 320,
+      "chamadas": 17,
+      "veredito": "APPROVED",
+      "correcoes": 0,
+      "barrados": 3,
+      "no_relatorio": 8,
+      "no_time": 9,
+      "artigos": [],
+      "caras": [],
+      "palavras": 505,
+      "defeitos": [
+        {
+          "id": "D1",
+          "relatorio": false,
+          "time": false
+        },
+        {
+          "id": "D2",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D3",
+          "relatorio": false,
+          "time": true
+        },
+        {
+          "id": "D4",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D5",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D6",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D7",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D8",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D9",
+          "relatorio": true,
+          "time": true
+        },
+        {
+          "id": "D10",
+          "relatorio": true,
+          "time": true
+        }
+      ]
+    }
+  ]
+}

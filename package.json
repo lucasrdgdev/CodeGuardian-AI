@@ -1,0 +1,12 @@
+{
+  "name": "codeguardian-ai",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Oito agentes de IA no n8n auditam o planejamento de um sistema numa mesa redonda e entregam um relatório de qualidade.",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node frontend/server.mjs"
+  }
+}

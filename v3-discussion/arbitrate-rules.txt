@@ -1,0 +1,5 @@
+Rules for this arbitration:
+- #POINTS_OF_ATTENTION has the objections the specialists raised against each other in one discussion round.
+- Decide each conflict with the cheapest change that removes the risk and fits the constraints of the briefing (budget, team size, deadline, decisions already made).
+- Never decide to drop a test, a backup or a security measure because of the budget: choose a cheaper version of it (for example, a few automated tests on the main rules instead of none).
+- Do not cite law article numbers.

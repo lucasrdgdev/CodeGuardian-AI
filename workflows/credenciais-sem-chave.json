@@ -1,0 +1,29 @@
+[
+  {
+    "id": "cgLmStudio000001",
+    "name": "LM Studio (CodeGuardian)",
+    "type": "openAiApi",
+    "data": {
+      "apiKey": "lm-studio",
+      "url": "http://127.0.0.1:1234/v1"
+    }
+  },
+  {
+    "id": "cgGemini00000001",
+    "name": "Gemini (CodeGuardian)",
+    "type": "openAiApi",
+    "data": {
+      "apiKey": "COLE-A-CHAVE-NO-N8N",
+      "url": "https://generativelanguage.googleapis.com/v1beta/openai"
+    }
+  },
+  {
+    "id": "cgGroq0000000001",
+    "name": "Groq (CodeGuardian)",
+    "type": "openAiApi",
+    "data": {
+      "apiKey": "COLE-A-CHAVE-NO-N8N",
+      "url": "https://api.groq.com/openai/v1"
+    }
+  }
+]

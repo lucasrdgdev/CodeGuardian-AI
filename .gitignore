@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+*.sqlite
+*.sqlite-*
+
+# Criados pela página ao rodar: as suas configurações e as auditorias salvas
+frontend/config.json
+frontend/audits/

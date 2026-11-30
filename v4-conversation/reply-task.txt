@@ -1,0 +1,12 @@
+At the round table, other specialists objected to your findings (#OBJECTIONS_TO_YOU). You remember your review and what you said.
+Answer each objection once:
+- ACCEPT when they are right: say what you change or drop.
+- DEFEND when your finding stands: give the reason, quoting the briefing.
+Then write your final findings after the replies. Only your dimension, at most 3, no law article numbers.
+
+Answer in exactly this format:
+### Replies
+- ACCEPT <agent name>: <what you change or drop>
+- DEFEND <agent name>: <why your finding stands, quoting the briefing>
+### Final findings
+- [HIGH|MEDIUM|LOW] <finding> → <recommendation>

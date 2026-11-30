@@ -1,0 +1,4 @@
+# Mantém LF no checkout, também no Windows: o gerador do workflow tem textos
+# de várias linhas, e um \r a mais mudaria o JSON gerado.
+* text=auto eol=lf
+*.png binary
