@@ -17,14 +17,21 @@ O fluxo tem 5 etapas:
 5. O MAX escreve o relatório e o ATLAS revisa. Se o ATLAS reprovar, o MAX tem uma chance de corrigir.
 
 ```mermaid
-flowchart LR
-    A[Briefing] --> B[ATLAS: plano]
-    B --> C[6 pareceres]
-    C --> D[Mesa redonda]
-    D --> E[Réplica e arbitragem]
-    E --> F[MAX: relatório]
-    F --> G[ATLAS: revisão]
-    G -.->|no máximo 1 correção| F
+flowchart TD
+    B([Briefing do cliente]) --> P["ATLAS faz o plano, com perguntas<br/>para cada especialista"]
+    P --> E["Os 6 especialistas dão o parecer, um de cada vez<br/>CLARA, TITO, BETO, VERA, TESSA e DUDA"]
+    E --> M["Mesa redonda: cada um lê os colegas<br/>e concorda ou contesta, citando o briefing"]
+    M --> K["O código confere as falas: tira objeção sem citação,<br/>cópia e lei inventada, e devolve achado grave esquecido"]
+    K --> C1{Alguém foi contestado?}
+    C1 -- sim --> R["Réplica: quem foi contestado<br/>aceita ou defende"]
+    C1 -- não --> C2
+    R --> C2{"Sobrou conflito? (inclui recomendação<br/>acima do orçamento)"}
+    C2 -- sim --> A[ATLAS decide só o que sobrou]
+    C2 -- não --> X
+    A --> X[MAX escreve o relatório]
+    X --> V{"ATLAS revisa, e o código<br/>confere 3 dos 6 itens"}
+    V -- aprovado --> F([Relatório de qualidade])
+    V -- "reprovado (no máximo 1 vez)" --> X
 ```
 
 Além dos prompts, o workflow tem nós de código que conferem o que os agentes respondem. Eles descartam objeção sem citação do briefing, achado copiado de outro agente e artigo de lei que não está no briefing, e devolvem ao relatório os riscos graves que algum agente deixou cair. Fizemos isso porque os modelos pequenos que rodam no nosso PC inventavam e copiavam bastante.
