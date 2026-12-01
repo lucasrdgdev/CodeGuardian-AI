@@ -1,6 +1,6 @@
 # MAX - Agente de métricas e relatório
 
-**Responsável:** Samara Alexandre (temperatura 0,3)
+**Responsável:** Samara Alexandre de Souza (temperatura 0,3)
 
 Junta tudo num relatório para o cliente: nota por área, riscos, plano de ação e perguntas. Ele não cria achado novo: só consolida o que o time disse.
 
