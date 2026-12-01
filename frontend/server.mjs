@@ -138,7 +138,8 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { local, gemini: c.gemini_models, groq: c.groq_models });
     }
     if (p === '/api/sample') {
-      const md = await readFile(join(HERE, '..', 'docs', 'briefing.md'), 'utf8').catch(() => readFile(join(HERE, 'briefing-exemplo.md'), 'utf8'));
+      const arquivo = url.searchParams.get('nome') === 'faculdade' ? 'briefing-defeitos-plantados.md' : 'briefing.md';
+      const md = await readFile(join(HERE, '..', 'docs', arquivo), 'utf8').catch(() => readFile(join(HERE, 'briefing-exemplo.md'), 'utf8'));
       return send(res, 200, { briefing: (md.replace(/\r\n/g, '\n').match(/```[a-z]*\n([\s\S]*?)```/) || [])[1]?.trim() || '' });
     }
     if (p === '/api/audits' && req.method === 'GET') {
